@@ -2,9 +2,9 @@
 # Chess OS update: apt (full-upgrade) + Flatpak apps. Dry-run default.
 # Security updates already install themselves daily via
 # unattended-upgrades (20auto-upgrades); this script / the Updater app is
-# for everything else. There is NO OSTree/image-update repo yet - the old
-# script printed a placeholder YOUR-SITE URL, which was fake; image
-# updates stay a future item until a repo is actually hosted.
+# for everything else. The Elogos system layer additionally updates via
+# OSTree hosted on GitHub Pages - see scripts/elogos-ostree-update.sh and
+# ostree/README.md. Full atomic OS deployment is not live yet.
 set -u
 APPLY=0; [ "${1:-}" = "--apply" ] && APPLY=1
 echo "== Chess OS Update =="

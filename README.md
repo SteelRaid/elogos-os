@@ -164,8 +164,9 @@ above, Elogos branding on every user-visible surface.
 - Windows sometimes open behind other windows.
 - Wine / Waydroid / ClamAV smoke tests and LUKS install were proven on
   earlier builds, not re-run on v31.
-- Image-based updates with rollback (OSTree-style) are designed but the
-  update hosting is not live yet.
+- OSTree hosting is live for the Elogos system layer (below), but it is
+  not yet a full atomic OS deployment with boot-time rollback, and
+  commits are not GPG-signed yet.
 - Internal `chess-*` identifiers remain in source paths and IDs.
 
 This is a **v1.0 first public release**, not a claim of perfection.
@@ -202,11 +203,33 @@ ISO remaster expects a prepared Debian live chroot and ISO tree; see
 `iso/build-iso.sh` and `iso/scripts-v31/remaster-v31.sh`. The remaster
 fails closed if the secret/mode gates trip — that is intentional.
 
+## Updates (OSTree hosting)
+
+Base-system packages update through apt, with security updates automatic
+via unattended-upgrades. The **Elogos system layer** (dock, notch,
+themes, icons, scripts, config — the `iso/overlay/` tree) updates
+through a real **OSTree archive repository hosted on GitHub Pages**:
+
+- Remote: `https://steelraid.github.io/elogos-os/ostree/`
+- Branch: `elogos/x86_64/stable` (first commit: v31 layer, `version=1.0-v31`)
+
+```sh
+./scripts/elogos-ostree-update.sh setup    # add remote + pull
+sudo ./scripts/elogos-ostree-update.sh apply     # apply layer
+sudo ./scripts/elogos-ostree-update.sh rollback  # back to previous layer
+```
+
+Honest limits: this is layer updates with rollback, **not** yet
+rpm-ostree-style atomic deployment of the whole OS (the installer still
+installs a normal Debian system), and commits are unsigned for now
+(HTTPS transport + OSTree checksum verification on pull). Full detail:
+[`ostree/README.md`](ostree/README.md).
+
 ## Roadmap
 
 - Real-hardware (N3060) test pass and fixes from it
 - Per-app RAM/startup measurements on hardware
-- Hosted image updates with rollback
+- GPG-signed OSTree commits; full atomic image deployment
 - Splash capture + polish, window-focus fixes
 - More Settings depth, more liquid glass, more animation
 
