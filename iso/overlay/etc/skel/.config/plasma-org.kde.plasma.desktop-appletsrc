@@ -1,0 +1,79 @@
+# Chess OS v21: NO taskbar, NO top bar/menu bar at all (Heitik 2026-12-21).
+# Only two shell surfaces: floating notch pill top-center (Containment 20,
+# fit-content floating panel, notch applet ONLY - no kickoff, no spacer,
+# no control center, no tray, no clock, no appmenu) and classic dock
+# bottom-center (Containment 2, fit-content floating, dock applet only).
+# Launcher/search/settings/control live inside the notch expanded view
+# and the dock, so nothing needs a bar. Wallpaper pre-seeded.
+[ActionPlugins][0]
+RightButton;NoModifier=org.kde.contextmenu
+
+[ActionPlugins][1]
+RightButton;NoModifier=org.kde.contextmenu
+
+[Containments][1]
+activityId=3524605e-174a-46e0-80eb-fa6bfdcfe721
+formfactor=0
+immutability=1
+lastScreen=0
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=luisbocanegra.smart.video.wallpaper.reborn
+
+[Containments][1][Wallpaper][luisbocanegra.smart.video.wallpaper.reborn][General]
+# v23 live wallpaper on Wayland: Smart Video Wallpaper Reborn (direct
+# upstream GPLv2+ QML, see NOTICE-CHESSOS.txt in the plugin dir) playing
+# the Nebula Drift loop rendered from M7Wall's nebula_drift.wgsl shader.
+# M7Wall app itself stays installed and autostarts only on X11, where it
+# can render the live shader (KWin Wayland has no wlr-layer-shell).
+# PauseMode=2 pauses when any window is visible: on the 4GB N3060 the
+# video only decodes when the desktop is actually being looked at.
+# FillMode=2 PreserveAspectCrop, BlurMode=5 never, MuteMode=5 always.
+VideoUrls=[{"filename":"file:///usr/share/wallpapers/ChessOS/nebula-drift-loop.mp4","enabled":true,"loop":true}]
+PauseMode=2
+FillMode=2
+BlurMode=5
+FillBlur=false
+MuteMode=5
+Volume=0
+CrossfadeEnabled=false
+BatteryPausesVideo=true
+ResumeLastVideo=false
+DayNightCycleMode=0
+BackgroundColor=#05030f
+
+[Containments][2]
+activityId=
+formfactor=2
+immutability=1
+lastScreen=0
+location=4
+plugin=org.kde.panel
+wallpaperplugin=org.kde.image
+
+[Containments][2][Applets][50]
+immutability=1
+plugin=org.chessos.fluidwin.dock
+
+[Containments][2][General]
+AppletOrder=50
+
+[Containments][20]
+activityId=
+formfactor=2
+immutability=1
+lastScreen=0
+location=3
+plugin=org.kde.panel
+wallpaperplugin=org.kde.image
+
+[Containments][20][Applets][32]
+immutability=1
+plugin=org.chessos.fluidwin.notch
+
+[Containments][20][General]
+AppletOrder=32
+
+[ScreenMapping]
+itemsOnDisabledScreens=
+screenMapping=

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos PDF Viewer
+Comment=Elogos PDF Viewer for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-pdf-viewer %F
+StartupWMClass=chess-pdf-viewer
+Icon=chess-pdf-viewer
+Categories=Office;Viewer;
+MimeType=application/pdf;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

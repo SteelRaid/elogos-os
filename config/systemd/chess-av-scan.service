@@ -1,0 +1,13 @@
+[Unit]
+Description=Chess OS weekly ClamAV scan (Downloads only, idle priority)
+After=network.target
+ConditionPathExists=/usr/bin/clamscan
+
+[Service]
+Type=oneshot
+ExecStart=/usr/share/chess-os/chess-av-scan.sh
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle
+# Light on 4GB: cap memory so a huge archive scan cannot OOM the desktop.
+MemoryMax=1G

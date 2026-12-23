@@ -1,0 +1,4 @@
+#!/bin/bash
+# Elogos OS opening splash test: plays the real KSplash theme
+# (hero piece, board + pieces settle, title, notch, glass dock).
+exec ksplashqml --test --window /usr/share/plasma/look-and-feel/org.chessos.desktop

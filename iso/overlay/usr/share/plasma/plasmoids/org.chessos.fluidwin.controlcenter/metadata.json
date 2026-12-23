@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Elogos OS (FluidWin MIT concept, clooudfn/FluidWin)"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "FluidWin-style glass control center (Wi-Fi, Bluetooth, volume, brightness)",
+        "EnabledByDefault": true,
+        "Icon": "chess50-control-center",
+        "Id": "org.chessos.fluidwin.controlcenter",
+        "License": "MIT",
+        "Name": "Elogos Control Center",
+        "Version": "0.2.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,14 @@
+# Chess OS: never auto-lock. The live session locked itself during a
+# Calamares install (v7 QEMU test) and the installer disappeared behind
+# a password prompt; on the installed system the user can re-enable
+# locking in System Settings if they want it.
+[Daemon]
+Autolock=false
+LockOnResume=false
+Timeout=0
+
+# v10 branding: Chess wallpaper on the lock screen too.
+[Greeter]
+WallpaperPlugin=org.kde.image
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/ChessOS/wallpaper.png

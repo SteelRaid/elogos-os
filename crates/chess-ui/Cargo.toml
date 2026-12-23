@@ -1,0 +1,8 @@
+[package]
+name = "chess-ui"
+version = "1.7.0"
+edition = "2021"
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+png = "0.17"

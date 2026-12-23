@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Overview
+Exec=qdbus6 org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut Overview
+Icon=chess50-control-center
+Categories=System;
+X-KDE-Shortcuts=Meta+W

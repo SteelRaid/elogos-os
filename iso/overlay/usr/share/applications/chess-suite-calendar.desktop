@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Calendar
+GenericName=Calendar
+Comment=Elogos Calendar for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-calendar chess-suite-calendar %F
+Icon=chess-suite-calendar
+Terminal=false
+Categories=Office;Calendar;
+MimeType=text/calendar;
+Keywords=elogos;calendar;
+StartupNotify=true
+StartupWMClass=chess-suite-calendar
+X-ElogosOS=true

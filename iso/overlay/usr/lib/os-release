@@ -1,0 +1,8 @@
+PRETTY_NAME="Elogos OS 1.0"
+NAME="Elogos OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Debian 13 trixie base)"
+VERSION_CODENAME=trixie
+ID=chessos
+ID_LIKE=debian
+LOGO=elogos-os

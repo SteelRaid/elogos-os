@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Paint
+GenericName=Paint
+Comment=Elogos Paint for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-paint chess-suite-paint %F
+Icon=chess-suite-paint
+Terminal=false
+Categories=Graphics;Painting;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;
+Keywords=elogos;paint;
+StartupNotify=true
+StartupWMClass=chess-suite-paint
+X-ElogosOS=true

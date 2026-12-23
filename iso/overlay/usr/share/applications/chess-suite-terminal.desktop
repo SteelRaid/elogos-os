@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Terminal
+GenericName=Terminal
+Comment=Elogos Terminal for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-terminal chess-suite-terminal 
+Icon=chess-suite-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=elogos;terminal;
+StartupNotify=true
+StartupWMClass=chess-suite-terminal
+X-ElogosOS=true

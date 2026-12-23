@@ -1,0 +1,5 @@
+# Chess OS v16 cursor: ChessOS-cursors (Breeze shapes, inherits
+# breeze_cursors) at 32px - easier to see on small laptop panels.
+[Mouse]
+cursorTheme=ChessOS-cursors
+cursorSize=32

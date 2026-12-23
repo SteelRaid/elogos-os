@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Terminal
+Exec=chess-suite-terminal
+Icon=chess50-terminal
+Categories=System;
+X-KDE-Shortcuts=Ctrl+Alt+T

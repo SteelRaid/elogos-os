@@ -1,0 +1,11 @@
+[Unit]
+Description=Chess OS weekly ClamAV scan timer
+
+[Timer]
+OnCalendar=Sun *-*-* 03:30:00
+RandomizedDelaySec=2h
+Persistent=true
+Unit=chess-av-scan.service
+
+[Install]
+WantedBy=timers.target

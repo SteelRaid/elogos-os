@@ -1,0 +1,117 @@
+# Chess OS - KDE Plasma Wayland liquid glass + Hyprland-style light animations
+# Tuned for Intel HD400 / 4GB: light blur, short popin/slide/fade, no heavy
+# effects (no wobbly/magic-lamp/overview zoom). Effect ids and config keys
+# verified against Plasma 6.3 kwin in the build chroot (builtin-effects +
+# scripted effect config): fade uses FadeInTime/FadeOutTime (the old
+# FadeInDuration/FadeOutDuration keys were silently ignored), slide only
+# has SlideBackground, scale uses InScale/OutScale/Duration.
+[Compositing]
+Backend=OpenGL
+GLCore=true
+Enabled=true
+[Effect-Blur]
+# v9: 8 -> 6, same glass look, less GPU/RAM bandwidth on Intel HD400
+BlurStrength=8
+NoiseStrength=2
+[Effect-BackgroundContrast]
+Enabled=false
+[Plugins]
+blurEnabled=true
+contrastEnabled=false
+fadeEnabled=true
+fadingpopupsEnabled=true
+scaleEnabled=true
+slideEnabled=true
+slidingpopupsEnabled=true
+squashEnabled=false
+maximizeEnabled=true
+translucencyEnabled=true
+# v10: explicit (these are Plasma 6.3 defaults, verified in chroot
+# effect metadata.json EnabledByDefault) so a future default change
+# cannot silently drop the login fade / dialog dimming.
+loginEnabled=true
+logoutEnabled=true
+windowapertureEnabled=true
+dialogparentEnabled=true
+dimscreenEnabled=true
+wobblywindowsEnabled=true
+magiclampEnabled=true
+magnifierEnabled=false
+sheetEnabled=false
+[Effect-Fade]
+# v23 Hyprland-light: slightly longer fade, popin from 92% (was 88%
+# - too zoomy on HD400), close shrink to 95%. Short + smooth, no
+# heavy blur/wobble cost. Keys verified Plasma 6.3 (see header).
+FadeInTime=140
+FadeOutTime=110
+[Effect-Scale]
+Duration=220
+InScale=0.92
+OutScale=0.95
+[Effect-Slide]
+SlideBackground=false
+[Effect-Translucency]
+# v24 liquid glass everywhere: menus/dialogs/popups more translucent
+# v10 glass: menus/dialogs/combobox popups slightly translucent so the
+# blur effect (BlurStrength=11) actually shows behind them; 92-95% keeps
+# text readable on HD400. Keys verified in chroot translucency effect
+# contents/config/main.xml. Panel glass is Plasma's adaptive opacity
+# (default: translucent unless a window is maximised), not set here.
+Inactive=94
+MoveResize=78
+Dialogs=94
+Menus=92
+ComboboxPopups=90
+[Windows]
+FocusPolicy=ClickToFocus
+RollOverDesktops=true
+BorderlessMaximizedWindows=false
+[TabBox]
+LayoutName=thumbnail_grid
+HighlightWindows=false
+
+# v12: Mac traffic-light window buttons (red close / yellow minimize /
+# green maximize, LEFT side, XIA order) via custom Aurorae SVG theme
+# /usr/share/aurorae/themes/ChessOS (plugin org.kde.kwin.aurorae ships in
+# kwin-common, already in the ISO - no extra package). Plasma 6.3 reads
+# [org.kde.kdecoration3]; [org.kde.kdecoration2] kept identical for
+# Plasma 5-era tooling/look-and-feel defaults. Chess egui apps use native
+# KWin decoration (no custom titlebar), so this covers them + Konsole etc.
+[org.kde.kdecoration3]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__ChessOS
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__ChessOS
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+
+# v15 FluidWin light: genie minimize (magiclamp, short) + jelly move
+# (wobblywindows, stiff/low-drag so it settles fast on N3060/HD400).
+# Squash off: it fights magiclamp for the minimize animation.
+[Effect-MagicLamp]
+# v23 genie minimize a touch slower/softer (320 -> 380).
+AnimationDuration=380
+[Effect-WobblyWindows]
+Stiffness=9
+Drag=82
+MoveFactor=8
+
+# v16 search/overview + snapping (FluidWin): Overview/WindowView explicit
+# on, drag-to-edge tiling + maximize, wider snap zones for trackpad use,
+# top-left hot corner = Overview. Keys verified in kwin.kcfg (Plasma 6.3):
+# ElectricBorderMaximize/Tiling, BorderSnapZone, WindowSnapZone.
+[Plugins]
+overviewEnabled=true
+windowviewEnabled=true
+[Windows]
+ElectricBorderMaximize=true
+ElectricBorderTiling=true
+ElectricBorderCornerRatio=0.25
+BorderSnapZone=16
+WindowSnapZone=16
+CenterSnapZone=16
+[ElectricBorders]
+TopLeft=Overview

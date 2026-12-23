@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Elogos OS
+GenericName=Calamares Installer
+Comment=Install Elogos OS to this computer
+Exec=pkexec calamares
+TryExec=calamares
+Icon=chess-os
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Welcome
+Comment=First-run setup for Elogos OS (autostart once; marks welcome-done after first run)
+Exec=/bin/sh -c "chess-welcome --autostart; mkdir -p ~/.config/chess-os; touch ~/.config/chess-os/welcome-done"
+Icon=chess-welcome
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-ElogosOS=true

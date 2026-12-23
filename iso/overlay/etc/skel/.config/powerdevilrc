@@ -1,0 +1,9 @@
+# Chess OS: do not blank/dim the display on idle (live installer must
+# stay visible during a long install; also avoids DPMS wake issues on
+# old Intel graphics). User can change in System Settings.
+[AC][Display]
+DimDisplayIdleTimeoutSec=-1
+TurnOffDisplayIdleTimeoutSec=-1
+[Battery][Display]
+DimDisplayIdleTimeoutSec=-1
+TurnOffDisplayIdleTimeoutSec=-1

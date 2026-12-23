@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chess OS maximize button: Mac traffic-light circle, symbol on hover/pressed.
+     Each state is a 16x16 group; Aurorae FrameSvg picks by element id. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="160" viewBox="0 0 16 160">
+<g id="active-center" transform="translate(0,0)"><circle cx="8" cy="8" r="7" fill="#28c840" stroke="#1aab29" stroke-width="1"/></g>
+<g id="inactive-center" transform="translate(0,20)"><circle cx="8" cy="8" r="7" fill="#4a5163" stroke="#3a4152" stroke-width="1"/></g>
+<g id="hover-center" transform="translate(0,40)"><circle cx="8" cy="8" r="7" fill="#28c840" stroke="#1aab29" stroke-width="1"/><path d="M8 4.8 V11.2 M4.8 8 H11.2" stroke="#0b5c1a" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="hover-inactive-center" transform="translate(0,60)"><circle cx="8" cy="8" r="7" fill="#28c840" stroke="#1aab29" stroke-width="1"/><path d="M8 4.8 V11.2 M4.8 8 H11.2" stroke="#0b5c1a" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="pressed-center" transform="translate(0,80)"><circle cx="8" cy="8" r="7" fill="#1aab29" stroke="#1aab29" stroke-width="1"/><path d="M8 4.8 V11.2 M4.8 8 H11.2" stroke="#0b5c1a" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="pressed-inactive-center" transform="translate(0,100)"><circle cx="8" cy="8" r="7" fill="#1aab29" stroke="#1aab29" stroke-width="1"/><path d="M8 4.8 V11.2 M4.8 8 H11.2" stroke="#0b5c1a" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="deactivated-center" transform="translate(0,120)"><circle cx="8" cy="8" r="7" fill="#333a4a" stroke="#2a3040" stroke-width="1"/></g>
+<g id="deactivated-inactive-center" transform="translate(0,140)"><circle cx="8" cy="8" r="7" fill="#2a3040" stroke="#222836" stroke-width="1"/></g>
+</svg>

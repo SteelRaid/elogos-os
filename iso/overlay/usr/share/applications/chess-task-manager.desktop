@@ -1,0 +1,12 @@
+[Desktop Entry]
+NoDisplay=true
+Type=Application
+Name=Elogos Task Manager
+Comment=Elogos Task Manager for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-task-manager 
+StartupWMClass=chess-task-manager
+Icon=chess-task-manager
+Categories=System;Monitor;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

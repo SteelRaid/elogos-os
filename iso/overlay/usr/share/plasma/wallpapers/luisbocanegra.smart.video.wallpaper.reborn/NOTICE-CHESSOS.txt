@@ -1,0 +1,16 @@
+Smart Video Wallpaper Reborn v2.17.0 — direct upstream code, unmodified.
+Source: https://github.com/luisbocanegra/plasma-smart-video-wallpaper-reborn
+Commit: 7e516577de62839fad75e27f578da25e095ccb17 (2026-12-18)
+Licence: GPLv2+ (see LICENSE.GPLv2 in this directory; metadata.json
+declares GPLv2+). Authors: Luis Bocanegra, Rog131, adhe.
+Shipped: the QML wallpaper package (package/ upstream) only.
+Not shipped: upstream optional C++ DayNight plugin
+(com.github.luisbocanegra.svwr) — it is lazy-loaded by
+DayNightCyclePlugin.qml only when DayNightCycleMode=DayNightCycle;
+Chess OS defaults that mode to Disabled (0), so the wallpaper runs
+without it. Enabling Day/Night Cycle in wallpaper settings will not
+work until that plugin is built; every other mode works.
+Why not videopaper-plasma6: MIT and VA-API/unload-when-paused are
+attractive, but v0.2.0 (2026-12-07) is new and needs a C++ build;
+Chess OS v22 ships no VA-API driver (no i965/iHD), so its hardware
+decode would fall back to CPU anyway. Revisit when it matures.

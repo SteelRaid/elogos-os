@@ -1,0 +1,31 @@
+# Chess OS v18 shortcuts.
+# v16 seeded Meta+Space under [org.kde.krunner.desktop] _launch and
+# Meta+W under [kwin] Overview; neither triggered in VM tests (the
+# _launch value format is active,default,description - one active key,
+# and KWin's Overview action name/binding did not take from skel).
+# v18: Meta+Space/Meta+W/Meta+E/Meta+T are real kglobalaccel desktop
+# entries in /usr/share/kglobalaccel/chess-*.desktop (same mechanism
+# as org.kde.konsole.desktop Ctrl+Alt+T). KWin tile keys DID work
+# from here (Meta+Left verified v16), so they stay.
+[kwin]
+Window Quick Tile Left=Meta+Left,Meta+Left,Quick Tile Window to the Left
+Window Quick Tile Right=Meta+Right,Meta+Right,Quick Tile Window to the Right
+Window Quick Tile Top=Meta+Up,Meta+Up,Quick Tile Window to the Top
+Window Quick Tile Bottom=Meta+Down,Meta+Down,Quick Tile Window to the Bottom
+Window Maximize=Meta+Return,Meta+PgUp,Maximize Window
+Window Minimize=Meta+M,Meta+PgDown,Minimize Window
+
+[chess-search.desktop]
+_launch=Meta+Space,Meta+Space,Chess Search
+
+[chess-overview.desktop]
+_launch=Meta+W,Meta+W,Chess Overview
+
+[chess-files-shortcut.desktop]
+_launch=Meta+E,Meta+E,Chess Files
+
+[chess-terminal-shortcut.desktop]
+_launch=Ctrl+Alt+T,Ctrl+Alt+T,Chess Terminal
+
+[org.kde.konsole.desktop]
+_launch=none,Ctrl+Alt+T,Konsole

@@ -1,0 +1,46 @@
+#!/bin/bash
+# Chess OS Windows/Android first-run helper (v18).
+# Wine/Bottles + Waydroid are NOT in the ISO (Wine alone is ~1.3GB
+# installed); this checks readiness and runs the real installer on demand.
+#   chess-windows-android --check     status only (default, no changes)
+#   chess-windows-android --wine      install Wine + Bottles (network, sudo)
+#   chess-windows-android --waydroid  install Waydroid VANILLA (lighter, 4GB)
+#   chess-windows-android --all       both
+#   chess-windows-android --offline-plan  sizes for bundling offline (no changes)
+set -u
+SETUP=/usr/share/chess-os/windows-android-setup.sh
+check() {
+  echo "== Chess OS Windows/Android check =="
+  echo "session: ${XDG_SESSION_TYPE:-unknown} (Waydroid needs wayland)"
+  echo "RAM: $(free -m | awk '/^Mem:/{print $2"MB total, "$7"MB available"}')"
+  echo "disk free: $(df -h "$HOME" | awk 'NR==2{print $4" on "$6}')"
+  if command -v wine >/dev/null; then echo "wine: $(wine --version 2>/dev/null)"; else echo "wine: not installed"; fi
+  if command -v flatpak >/dev/null && flatpak list --user 2>/dev/null | grep -qi bottles; then
+    echo "bottles: installed (flatpak user)"
+  else echo "bottles: not installed"; fi
+  if command -v waydroid >/dev/null; then echo "waydroid: $(waydroid --version 2>/dev/null | head -1)"
+  else echo "waydroid: not installed"; fi
+  if [ -e /dev/binder ]; then echo "binder: /dev/binder present"
+  elif modinfo binder_linux >/dev/null 2>&1 || ls /lib/modules/$(uname -r)/kernel/drivers/android/binder_linux.ko* >/dev/null 2>&1; then echo "binder: module available, not loaded (installer loads it)"
+  else echo "binder: NO binder_linux module - Waydroid cannot run on this kernel"; fi
+  echo "network: $(ping -c1 -W2 deb.debian.org >/dev/null 2>&1 && echo reachable || echo 'not reachable / offline')"
+}
+offline_plan() {
+  echo "== Chess OS offline bundle plan (v18, measured from Debian trixie indices) =="
+  if [ -r /usr/share/chess-os/offline-sizes.conf ]; then cat /usr/share/chess-os/offline-sizes.conf;
+  else echo "offline-sizes.conf missing"; fi
+  echo "disk free: $(df -h "$HOME" | awk 'NR==2{print $4" on "$6}')"
+  echo "ISO now ~1.2GB. Wine+Bottles offline would roughly double it;"
+  echo "Waydroid also needs its Android image (~0.5-1GB) on first init,"
+  echo "which is not a .deb and cannot be apt-cached. Recommendation:"
+  echo "keep ISO lean, install on demand with network (--wine/--waydroid),"
+  echo "or ship a separate optional offline pack USB, not in the main ISO."
+}
+case "${1:---check}" in
+  --check) check ;;
+  --offline-plan) offline_plan ;;
+  --wine) check; exec bash "$SETUP" --apply --wine-only ;;
+  --waydroid) check; exec bash "$SETUP" --apply --waydroid-only --vanilla ;;
+  --all) check; exec bash "$SETUP" --apply --vanilla ;;
+  *) echo "usage: $0 [--check|--wine|--waydroid|--all]"; exit 2 ;;
+esac

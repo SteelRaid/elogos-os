@@ -1,0 +1,4 @@
+# Chess OS: no file-indexing daemon eating RAM/CPU on 4GB (baloo daemon is
+# not installed; this also keeps it off if Dolphin/Baloo is added later).
+[Basic Settings]
+Indexing-Enabled=false

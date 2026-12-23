@@ -1,0 +1,9 @@
+[package]
+name = "chess-pdf-viewer"
+version = "1.4.3"
+edition = "2021"
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+chess-ui = { path = "../../crates/chess-ui" }
+image = { version = "0.25", default-features = false, features = ["png"] }

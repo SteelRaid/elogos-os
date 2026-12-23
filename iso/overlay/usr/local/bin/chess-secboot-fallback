@@ -1,0 +1,14 @@
+#!/bin/sh
+# Secure Boot fallback: replace EFI/boot/bootx64.efi (Debian-signed grub,
+# refused by MS-keys-only firmware) with Microsoft-signed shim set.
+for d in /boot/efi/EFI/Elogos_OS /boot/efi/EFI/Chess_OS /boot/efi/EFI/chess_os /boot/efi/EFI/debian; do
+  if [ -f "$d/shimx64.efi" ]; then
+    mkdir -p /boot/efi/EFI/boot
+    cp "$d/shimx64.efi" /boot/efi/EFI/boot/bootx64.efi
+    cp "$d/grubx64.efi" /boot/efi/EFI/boot/grubx64.efi
+    cp "$d/mmx64.efi" /boot/efi/EFI/boot/mmx64.efi 2>/dev/null || true
+    cp "$d/grub.cfg" /boot/efi/EFI/boot/grub.cfg 2>/dev/null || true
+    break
+  fi
+done
+exit 0

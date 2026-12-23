@@ -1,0 +1,8 @@
+#!/bin/sh
+# M7Wall direct app: renders on X11 / wlr-layer-shell compositors.
+# KDE Plasma Wayland (KWin) has no wlr-layer-shell -> daemon goes
+# headless and wastes ~128MB, so only autostart where it can render.
+if [ "$XDG_SESSION_TYPE" = "x11" ]; then
+  exec /usr/bin/m7wall-linux-daemon
+fi
+exit 0

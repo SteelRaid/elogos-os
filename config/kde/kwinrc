@@ -1,0 +1,68 @@
+# Chess OS - KDE Plasma Wayland liquid glass + Hyprland-style light animations
+# Tuned for Intel HD400 / 4GB: light blur, short popin/slide/fade, no heavy
+# effects (no wobbly/magic-lamp/overview zoom). Effect ids and config keys
+# verified against Plasma 6.3 kwin in the build chroot (builtin-effects +
+# scripted effect config): fade uses FadeInTime/FadeOutTime (the old
+# FadeInDuration/FadeOutDuration keys were silently ignored), slide only
+# has SlideBackground, scale uses InScale/OutScale/Duration.
+[Compositing]
+Backend=OpenGL
+GLCore=true
+Enabled=true
+[Effect-Blur]
+BlurStrength=8
+NoiseStrength=2
+[Effect-BackgroundContrast]
+Enabled=false
+[Plugins]
+blurEnabled=true
+contrastEnabled=false
+fadeEnabled=true
+fadingpopupsEnabled=true
+scaleEnabled=true
+slideEnabled=true
+slidingpopupsEnabled=true
+squashEnabled=true
+maximizeEnabled=true
+translucencyEnabled=true
+wobblywindowsEnabled=false
+magiclampEnabled=false
+magnifierEnabled=false
+sheetEnabled=false
+[Effect-Fade]
+FadeInTime=120
+FadeOutTime=100
+[Effect-Scale]
+Duration=140
+InScale=0.92
+OutScale=0.92
+[Effect-Slide]
+SlideBackground=false
+[Effect-Translucency]
+Inactive=97
+MoveResize=85
+Dialogs=100
+Menus=100
+[Windows]
+FocusPolicy=ClickToFocus
+RollOverDesktops=true
+BorderlessMaximizedWindows=false
+[TabBox]
+LayoutName=thumbnail_grid
+HighlightWindows=false
+
+# Mac traffic-light window buttons (red close / yellow minimize / green
+# maximize, LEFT side, XIA) via Aurorae theme ChessOS
+# (config/aurorae/ChessOS in this repo; installed to
+# /usr/share/aurorae/themes/ChessOS in the ISO). Plasma 6 reads
+# kdecoration3; kdecoration2 identical for older tooling.
+[org.kde.kdecoration3]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__ChessOS
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__ChessOS
+ButtonsOnLeft=XIA
+ButtonsOnRight=

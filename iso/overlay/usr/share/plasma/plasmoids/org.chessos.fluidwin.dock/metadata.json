@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Elogos OS (FluidWin MIT concept, clooudfn/FluidWin)" }],
+        "Category": "Application Launchers",
+        "Description": "FluidWin-style floating dock pill: launchers, running dots, hover magnification, bounce",
+        "EnabledByDefault": true,
+        "Icon": "chess50-chess-os-logo",
+        "Id": "org.chessos.fluidwin.dock",
+        "License": "MIT",
+        "Name": "Elogos Dock",
+        "Version": "0.3.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

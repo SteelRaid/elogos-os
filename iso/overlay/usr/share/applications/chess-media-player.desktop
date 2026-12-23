@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Media Player
+Comment=Elogos Media Player for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-media-player %F
+StartupWMClass=chess-media-player
+Icon=chess-media-player
+Categories=AudioVideo;Player;
+MimeType=audio/mpeg;audio/ogg;audio/flac;audio/x-wav;video/mp4;video/x-matroska;video/webm;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Elogos OS (FluidWin MIT concept, clooudfn/FluidWin)"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "FluidWin-style notch: time, date, music, volume",
+        "EnabledByDefault": true,
+        "Icon": "chess50-clock",
+        "Id": "org.chessos.fluidwin.notch",
+        "License": "MIT",
+        "Name": "Elogos Notch",
+        "Version": "0.2.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

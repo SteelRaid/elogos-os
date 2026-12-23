@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Add Calamares Desktop Icon
+Exec=add-calamares-desktop-icon
+Hidden=true
+X-GNOME-Autostart-enabled=false

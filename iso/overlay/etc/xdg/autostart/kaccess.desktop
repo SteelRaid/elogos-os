@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=kaccess (disabled v23 RAM trim)
+Exec=/bin/true
+Hidden=true

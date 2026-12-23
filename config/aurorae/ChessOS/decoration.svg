@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chess OS Aurorae decoration: flat dark titlebar matching kdeglobals [WM]
+     activeBackground 22,27,40 / inactiveBackground 16,20,30. No mask element
+     on purpose: no blur behind titlebar = light on Intel HD400. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="200" viewBox="0 0 60 200">
+<rect id="decoration-topleft" x="0" y="0" width="10" height="10" rx="8" fill="#161b28"/>
+<rect id="decoration-top" x="10" y="0" width="40" height="10" rx="0" fill="#161b28"/>
+<rect id="decoration-topright" x="50" y="0" width="10" height="10" rx="8" fill="#161b28"/>
+<rect id="decoration-left" x="0" y="10" width="10" height="40" rx="0" fill="#161b28"/>
+<rect id="decoration-center" x="10" y="10" width="40" height="40" rx="0" fill="#000000" opacity="0"/>
+<rect id="decoration-right" x="50" y="10" width="10" height="40" rx="0" fill="#161b28"/>
+<rect id="decoration-bottomleft" x="0" y="50" width="10" height="10" rx="6" fill="#161b28"/>
+<rect id="decoration-bottom" x="10" y="50" width="40" height="10" rx="0" fill="#161b28"/>
+<rect id="decoration-bottomright" x="50" y="50" width="10" height="10" rx="6" fill="#161b28"/>
+<rect id="decoration-inactive-topleft" x="0" y="70" width="10" height="10" rx="8" fill="#10141e"/>
+<rect id="decoration-inactive-top" x="10" y="70" width="40" height="10" rx="0" fill="#10141e"/>
+<rect id="decoration-inactive-topright" x="50" y="70" width="10" height="10" rx="8" fill="#10141e"/>
+<rect id="decoration-inactive-left" x="0" y="80" width="10" height="40" rx="0" fill="#10141e"/>
+<rect id="decoration-inactive-center" x="10" y="80" width="40" height="40" rx="0" fill="#000000" opacity="0"/>
+<rect id="decoration-inactive-right" x="50" y="80" width="10" height="40" rx="0" fill="#10141e"/>
+<rect id="decoration-inactive-bottomleft" x="0" y="120" width="10" height="10" rx="6" fill="#10141e"/>
+<rect id="decoration-inactive-bottom" x="10" y="120" width="40" height="10" rx="0" fill="#10141e"/>
+<rect id="decoration-inactive-bottomright" x="50" y="120" width="10" height="10" rx="6" fill="#10141e"/>
+<rect id="decoration-maximized-center" x="10" y="150" width="40" height="40" fill="#161b28"/>
+<rect id="decoration-maximized-inactive-center" x="10" y="150" width="40" height="40" fill="#10141e"/>
+</svg>

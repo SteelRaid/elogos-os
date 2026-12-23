@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Search
+Exec=krunner
+Icon=chess50-search
+Categories=System;
+X-KDE-Shortcuts=Meta+Space

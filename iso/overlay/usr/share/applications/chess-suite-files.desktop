@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Files
+GenericName=File Manager
+Comment=Elogos Files for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-files chess-suite-files %F
+Icon=chess-suite-files
+Terminal=false
+Categories=System;FileTools;FileManager;Utility;
+MimeType=inode/directory;
+Keywords=elogos;files;
+StartupNotify=true
+StartupWMClass=chess-suite-files
+X-ElogosOS=true

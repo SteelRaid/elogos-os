@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Settings
+Comment=Elogos Settings for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-settings 
+Icon=chess-settings
+Categories=Settings;DesktopSettings;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

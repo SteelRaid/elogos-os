@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Chess OS
+Comment=Mac-style red/yellow/green traffic-light buttons on the left, flat dark titlebar
+X-KDE-PluginInfo-Name=ChessOS
+X-KDE-PluginInfo-Author=Chess OS
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPLv3
+X-KDE-PluginInfo-EnabledByDefault=true

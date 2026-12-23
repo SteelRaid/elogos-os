@@ -1,0 +1,107 @@
+#!/bin/bash
+# elogos-theme - the single entry point for Elogos OS dark/light.
+# Settings, dock/control-centre and CLI must all call this; nothing
+# else writes ColorScheme, so the surfaces can never disagree.
+#
+#   elogos-theme dark|light   apply that mode
+#   elogos-theme toggle       flip current mode
+#   elogos-theme status       print "dark" or "light" (default)
+#
+# State: ~/.config/chess-os/theme (one word) is the source of truth
+# (the path chess-ui, notch and control centre already read);
+# kdeglobals/GTK are written from it. ChessGlass desktoptheme and the
+# ChessOS icons stay in both modes (liquid glass is mode-independent).
+set -u
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE_DIR="$CONFIG/chess-os"
+STATE_FILE="$STATE_DIR/theme"
+
+current() {
+    if [ -r "$STATE_FILE" ]; then
+        case "$(tr -d '[:space:]' < "$STATE_FILE")" in
+            dark|light) tr -d '[:space:]' < "$STATE_FILE"; return ;;
+        esac
+    fi
+    # No state yet (first run): derive from kdeglobals, default dark
+    # (the shipped skel default is BreezeDark).
+    if grep -qs '^ColorScheme=BreezeLight' "$CONFIG/kdeglobals"; then
+        echo light
+    else
+        echo dark
+    fi
+}
+
+# kwriteconfig6 when present; python3 INI edit as the no-KDE fallback
+# (also what makes this testable outside a Plasma session).
+kwrite() { # file group key value
+    if command -v kwriteconfig6 >/dev/null 2>&1; then
+        kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"
+    else
+        python3 - "$CONFIG/$1" "$2" "$3" "$4" <<'PY'
+import configparser, os, sys
+path, group, key, value = sys.argv[1:5]
+os.makedirs(os.path.dirname(path), exist_ok=True)
+c = configparser.ConfigParser(interpolation=None)
+c.optionxform = str
+if os.path.exists(path):
+    c.read(path)
+if not c.has_section(group):
+    c.add_section(group)
+c.set(group, key, value)
+with open(path, "w") as f:
+    c.write(f, space_around_delimiters=False)
+PY
+    fi
+}
+
+apply() { # dark|light
+    local mode="$1" scheme wm_active wm_active_fg wm_inactive wm_inactive_fg gtk_dark
+    case "$mode" in
+        dark)
+            scheme=BreezeDark; gtk_dark=true
+            wm_active=22,27,40;  wm_active_fg=240,246,255
+            wm_inactive=16,20,30; wm_inactive_fg=150,165,190 ;;
+        light)
+            scheme=BreezeLight; gtk_dark=false
+            wm_active=232,238,248; wm_active_fg=20,28,44
+            wm_inactive=214,222,236; wm_inactive_fg=90,104,128 ;;
+        *) echo "elogos-theme: unknown mode '$mode'" >&2; return 2 ;;
+    esac
+
+    mkdir -p "$STATE_DIR"
+    printf '%s\n' "$mode" > "$STATE_FILE"
+
+    # KDE colour scheme + window-manager colours (kdeglobals).
+    kwrite kdeglobals General ColorScheme "$scheme"
+    kwrite kdeglobals General Name "Elogos Glass"
+    kwrite kdeglobals WM activeBackground "$wm_active"
+    kwrite kdeglobals WM activeForeground "$wm_active_fg"
+    kwrite kdeglobals WM inactiveBackground "$wm_inactive"
+    kwrite kdeglobals WM inactiveForeground "$wm_inactive_fg"
+
+    # GTK apps follow the same mode.
+    kwrite gtk-3.0/settings.ini Settings gtk-application-prefer-dark-theme "$gtk_dark"
+    if command -v gsettings >/dev/null 2>&1; then
+        gsettings set org.gnome.desktop.interface color-scheme \
+            "prefer-$mode" 2>/dev/null || true
+    fi
+
+    # Live-apply inside a Plasma session; config above is authoritative
+    # either way, so a headless/no-dbus run still succeeds.
+    if command -v plasma-apply-colorscheme >/dev/null 2>&1 \
+       && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+        if plasma-apply-colorscheme "$scheme" >/dev/null 2>&1; then
+            echo "$mode (applied live)"
+            return 0
+        fi
+    fi
+    echo "$mode (config written; applies at next login)"
+}
+
+case "${1:-status}" in
+    dark|light) apply "$1" ;;
+    toggle)     [ "$(current)" = dark ] && apply light || apply dark ;;
+    status)     current ;;
+    *) echo "usage: elogos-theme dark|light|toggle|status" >&2; exit 2 ;;
+esac

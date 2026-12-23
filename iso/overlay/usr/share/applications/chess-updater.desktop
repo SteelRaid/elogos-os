@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Software Updater
+Comment=Elogos Software Updater for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-updater 
+StartupWMClass=chess-updater
+Icon=chess-updater
+Categories=System;PackageManager;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Files
+Comment=Elogos Files for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-file-manager %F
+StartupWMClass=chess-file-manager
+Icon=chess-file-manager
+Categories=Utility;FileManager;
+MimeType=inode/directory;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true
+NoDisplay=true

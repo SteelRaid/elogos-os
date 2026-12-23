@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Elogos OS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 600px at 20% 10%,#1d3a6e 0,transparent 60%),radial-gradient(800px 600px at 85% 90%,#0f3d4a 0,transparent 55%),radial-gradient(600px 400px at 70% 15%,#3a2a6e 0,transparent 55%),#070a14;color:#f5f7fc;display:grid;place-items:center;min-height:100vh;padding:32px}
+.card{max-width:720px;width:100%;padding:44px 52px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.30);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);backdrop-filter:blur(20px);text-align:center}
+.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 16px 40px rgba(0,0,0,.45);margin-bottom:18px}
+.clock{font-size:15px;color:#9fc2ff;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:52px;margin:0 0 8px;letter-spacing:-.5px}.tag{color:#c9d6ee;font-size:18px;margin:0 0 8px}
+p{color:#9fb0cc;line-height:1.65;margin:0}
+form{margin:26px auto 0;display:flex;gap:8px;max-width:520px}
+input{flex:1;padding:13px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,32,.55);color:#f5f7fc;font-size:15px;outline:none}
+input:focus{border-color:#5aa2ff;box-shadow:0 0 0 3px rgba(90,162,255,.25)}
+button{padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(160deg,#2f7bff,#1a56c4);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.tiles a{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#dbe7fb;font-size:14px;text-decoration:none}
+.tiles a:hover{background:rgba(255,255,255,.18)}
+.hint{margin-top:22px;font-size:13px;color:#7e90b3}
+</style></head>
+<body><div class="card">
+<img class="logo" src="file:///usr/share/icons/hicolor/256x256/apps/elogos-os.png" alt="Elogos OS">
+<p class="clock" id="clock">Elogos OS</p>
+<h1>Elogos OS</h1><p class="tag">Light. Fast. Yours.</p>
+<p>No ads, no telemetry — your computer, your move.</p>
+<form action="https://duckduckgo.com/" method="get" role="search"><input type="search" name="q" placeholder="Search the web" aria-label="Search the web" autocomplete="off" autofocus><button type="submit">Search</button></form>
+<div class="tiles">
+<a href="https://en.wikipedia.org">Wikipedia</a>
+<a href="https://www.youtube.com">YouTube</a>
+<a href="https://github.com">GitHub</a>
+<a href="https://www.debian.org">Debian</a>
+<a href="https://www.kde.org">KDE</a>
+</div>
+<p class="hint">This start page is local, so it works offline.</p>
+</div>
+<script>
+function tick(){var d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});}
+tick();setInterval(tick,30000);
+</script></body></html>

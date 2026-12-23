@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Elogos OS"
+            }
+        ],
+        "Category": "Look and Feel",
+        "Description": "Elogos OS login splash",
+        "Id": "org.chessos.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Elogos OS",
+        "Version": "1.0"
+    }
+}

@@ -1,0 +1,38 @@
+[Default Applications]
+# Elogos OS defaults. Only formats the shipped apps declare in their
+# .desktop MimeType=, plus firefox-esr. This file is mirrored verbatim
+# to /etc/xdg/kde-mimeapps.list and
+# /usr/share/applications/kde-mimeapps.list: the stock plasma-desktop
+# kde-mimeapps.list points at Ark/Falkon/Dolphin/Elisa/Okular/Kate/
+# Haruna/Discover, none of which are installed, so any type not listed
+# here (e.g. .tar.bz2/.tar.xz) fell through to a missing app.
+application/pdf=chess-pdf-viewer.desktop
+application/zip=chess-archive-manager.desktop
+application/x-tar=chess-archive-manager.desktop
+application/gzip=chess-archive-manager.desktop
+application/x-compressed-tar=chess-archive-manager.desktop
+application/x-bzip2=chess-archive-manager.desktop
+application/x-bzip-compressed-tar=chess-archive-manager.desktop
+application/x-xz=chess-archive-manager.desktop
+application/x-xz-compressed-tar=chess-archive-manager.desktop
+audio/mpeg=chess-media-player.desktop
+audio/flac=chess-media-player.desktop
+audio/ogg=chess-media-player.desktop
+audio/x-wav=chess-media-player.desktop
+video/mp4=chess-media-player.desktop
+video/x-matroska=chess-media-player.desktop
+video/webm=chess-media-player.desktop
+image/png=chess-suite-image-viewer.desktop
+image/jpeg=chess-suite-image-viewer.desktop
+image/gif=chess-suite-image-viewer.desktop
+image/webp=chess-suite-image-viewer.desktop
+image/bmp=chess-suite-image-viewer.desktop
+image/svg+xml=chess-suite-image-viewer.desktop
+inode/directory=chess-suite-files.desktop
+text/plain=goose-text-editor.desktop
+text/markdown=goose-text-editor.desktop
+text/x-python=goose-text-editor.desktop
+text/x-csrc=goose-text-editor.desktop
+text/html=firefox-esr.desktop
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop

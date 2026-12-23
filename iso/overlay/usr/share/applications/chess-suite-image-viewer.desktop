@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Image Viewer
+GenericName=Image Viewer
+Comment=Elogos Image Viewer for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-image-viewer chess-suite-image-viewer %F
+Icon=chess-suite-image-viewer
+Terminal=false
+Categories=Graphics;Viewer;Photography;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/svg+xml;
+Keywords=elogos;image viewer;
+StartupNotify=true
+StartupWMClass=chess-suite-image-viewer
+X-ElogosOS=true

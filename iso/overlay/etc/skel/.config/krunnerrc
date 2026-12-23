@@ -1,0 +1,9 @@
+# Chess OS v9: krunner runners with no backend / privacy+RAM cost off.
+# baloosearch: baloo daemon is not installed (indexing off in baloofilerc).
+# recentdocuments: kactivitymanagerd recent-files tracking not needed.
+# App/file/places/calculator/power runners stay on.
+[Plugins]
+baloosearchEnabled=false
+recentdocumentsEnabled=false
+bookmarksrunnerEnabled=false
+webshortcutsEnabled=false

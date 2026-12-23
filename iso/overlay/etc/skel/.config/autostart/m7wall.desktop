@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=M7Wall Live Wallpaper
+Comment=Live wallpaper (direct M7Wall app, X11 session)
+Exec=/usr/local/bin/chess-m7wall-autostart
+Icon=m7wall
+Terminal=false
+X-KDE-autostart-after=panel

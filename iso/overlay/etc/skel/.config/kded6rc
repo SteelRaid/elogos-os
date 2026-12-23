@@ -1,0 +1,39 @@
+# Chess OS v9 RAM trim: kded6 modules that do nothing useful on this
+# image stay unloaded (kded6 itself, networkmanagement, bluedevil,
+# devicenotifier, device_automounter, keyboard, kscreen, statusnotifier
+# watcher, oom-notifier, mprisservice etc. all stay ON).
+# donationmessage = KDE donation nag; freespacenotifier = periodic disk
+# polling; geotimezoned/colorcorrectlocationupdater = location lookups
+# (geoclue is not installed); remotenotifier = KDE remote-device notices;
+# appmenu = global-menu registrar: OFF since v23 - v21 removed the top
+# bar entirely (notch+dock only), so nothing displays a global menu;
+# v13-v22 left it ON for a bar that no longer exists (RAM trim).
+# ktimezoned = timezone-change watcher (installer sets TZ).
+[Module-donationmessage]
+autoload=false
+[Module-freespacenotifier]
+autoload=false
+[Module-geotimezoned]
+autoload=false
+[Module-colorcorrectlocationupdater]
+autoload=false
+[Module-remotenotifier]
+autoload=false
+[Module-appmenu]
+autoload=false
+[Module-ktimezoned]
+autoload=false
+
+# v10: desktopnotifier only pops a notice when a .desktop file changes;
+# not worth a resident kded module on 4GB.
+[Module-desktopnotifier]
+autoload=false
+
+# v23 RAM trim: no tray surface exists (notch+dock only, no
+# statusnotifier applet anywhere), accent-colour-from-wallpaper would
+# sample the video wallpaper, and there is no global menu for the
+# GTK proxy. All three were resident for nothing.
+[Module-statusnotifierwatcher]
+autoload=false
+[Module-plasma_accentcolor_service]
+autoload=false

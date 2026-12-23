@@ -1,0 +1,16 @@
+[General]
+TerminalApplication=chess-suite-terminal.desktop
+ColorScheme=BreezeDark
+Name=Elogos OS Glass
+AccentColor=64,156,255
+[Icons]
+Theme=ChessOS
+[KDE]
+AnimationDurationFactor=0.8
+SingleClick=false
+widgetStyle=Breeze
+[WM]
+activeBackground=22,27,40
+activeForeground=240,246,255
+inactiveBackground=16,20,30
+inactiveForeground=150,165,190

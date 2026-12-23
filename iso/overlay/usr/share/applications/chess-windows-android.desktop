@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows & Android Apps
+Comment=Check/install Wine (Windows apps) and Waydroid (Android apps)
+Exec=konsole -e chess-windows-android --check
+Icon=chess50-windows-apps
+Categories=System;
+StartupWMClass=chess-windows-android

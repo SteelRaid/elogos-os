@@ -1,0 +1,8 @@
+[package]
+name = "chess-settings"
+version = "1.8.0"
+edition = "2021"
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+chess-ui = { path = "../../crates/chess-ui" }

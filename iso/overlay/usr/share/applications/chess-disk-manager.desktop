@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Disk Manager
+Comment=Elogos Disk Manager for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-disk-manager 
+StartupWMClass=chess-disk-manager
+Icon=chess-disk-manager
+Categories=System;Filesystem;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

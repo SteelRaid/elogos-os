@@ -1,0 +1,73 @@
+#!/bin/bash
+# Chess OS interactive app audit v18.
+#   chess-app-audit           selftests + presence (headless-safe)
+#   chess-app-audit --gui     ALSO launch every GUI app for ~5s, verify it
+#                             stays alive, report RSS/PSS, then close it.
+#                             Run inside the desktop session.
+#   chess-app-audit --features  print each Chess app's --selftest feature list
+pass=0; fail=0
+CHESS="chess-welcome chess-file-manager chess-settings chess-task-manager chess-archive-manager chess-disk-manager chess-media-player chess-pdf-viewer chess-updater fluidwin-linux"
+CRABBY="chess-suite-calculator chess-suite-calendar chess-suite-clock chess-suite-files chess-suite-image-viewer chess-suite-notes chess-suite-paint chess-suite-task-manager chess-suite-terminal chess-suite-text-editor"
+for app in $CHESS; do
+  if timeout 30 "$app" --selftest >/tmp/audit-$app.log 2>&1; then echo "PASS $app"; pass=$((pass+1));
+  else echo "FAIL $app (see /tmp/audit-$app.log)"; fail=$((fail+1)); fi
+  [ "$1" = "--features" ] && sed 's/^/    /' /tmp/audit-$app.log
+done
+for app in $CRABBY; do
+  if [ -x "/usr/bin/$app" ]; then echo "PRESENT $app"; pass=$((pass+1));
+  else echo "MISSING $app"; fail=$((fail+1)); fi
+done
+if [ "$1" = "--gui" ]; then
+  for app in $CHESS $CRABBY; do
+    [ "$app" = "fluidwin-linux" ] && continue
+    "$app" >/tmp/audit-gui-$app.log 2>&1 &
+    pid=$!
+    sleep 5
+    if kill -0 "$pid" 2>/dev/null; then
+      rss=$(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null)
+      pss=$(awk '/^Pss:/{print $2}' /proc/$pid/smaps_rollup 2>/dev/null)
+      echo "GUI-OK $app pid=$pid RSS=${rss}kB PSS=${pss:-?}kB"; pass=$((pass+1))
+      kill "$pid" 2>/dev/null; sleep 1; kill -9 "$pid" 2>/dev/null
+    else
+      echo "GUI-FAIL $app exited early (see /tmp/audit-gui-$app.log)"; fail=$((fail+1))
+    fi
+    wait "$pid" 2>/dev/null
+  done
+fi
+# v16: desktop-entry integrity + shipped-config checks (features mode too)
+for f in /usr/share/applications/chess-*.desktop /usr/share/applications/chess-suite*.desktop; do
+  exec_bin=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$f" | head -1)
+  if command -v "$exec_bin" >/dev/null 2>&1 || [ -x "$exec_bin" ]; then pass=$((pass+1));
+  else echo "BROKEN-DESKTOP $f Exec=$exec_bin"; fail=$((fail+1)); fi
+done
+for chk in /usr/share/plasma/plasmoids/org.chessos.fluidwin.dock/contents/ui/main.qml \
+           /usr/share/plasma/plasmoids/org.chessos.fluidwin.notch/contents/ui/main.qml \
+           /usr/share/plasma/plasmoids/org.chessos.fluidwin.controlcenter/contents/ui/main.qml \
+           /etc/chess-os/update.conf /etc/apt/sources.list.d/debian.sources \
+           /usr/share/icons/ChessOS-cursors/index.theme; do
+  if [ -r "$chk" ]; then echo "CONFIG-OK $chk"; pass=$((pass+1));
+  else echo "CONFIG-MISSING $chk"; fail=$((fail+1)); fi
+done
+grep -q 'ctxMenu' /usr/share/plasma/plasmoids/org.chessos.fluidwin.dock/contents/ui/main.qml \
+  && { echo "FEATURE dock-context-menu"; pass=$((pass+1)); } || { echo "FEATURE-MISSING dock-context-menu"; fail=$((fail+1)); }
+if [ -x /usr/local/bin/chess-windows-android ]; then
+  echo "FEATURE windows-android-helper"; pass=$((pass+1))
+  [ "$1" = "--features" ] && chess-windows-android --check | sed 's/^/    /'
+else echo "FEATURE-MISSING windows-android-helper"; fail=$((fail+1)); fi
+# v18: Meta shortcuts are kglobalaccel entries; dock first-right-click
+# is onPressed; notch/control polish markers.
+for f in chess-search chess-overview chess-files-shortcut chess-terminal-shortcut; do
+  if grep -q '^X-KDE-Shortcuts=Meta+' "/usr/share/kglobalaccel/$f.desktop" 2>/dev/null; then
+    echo "FEATURE shortcut-$f"; pass=$((pass+1))
+  else echo "FEATURE-MISSING shortcut-$f"; fail=$((fail+1)); fi
+done
+grep -q 'onPressed' /usr/share/plasma/plasmoids/org.chessos.fluidwin.dock/contents/ui/main.qml \
+  && { echo "FEATURE dock-first-right-click"; pass=$((pass+1)); } || { echo "FEATURE-MISSING dock-first-right-click"; fail=$((fail+1)); }
+grep -q 'Keep in Dock' /usr/share/plasma/plasmoids/org.chessos.fluidwin.dock/contents/ui/main.qml \
+  && { echo "FEATURE dock-pin"; pass=$((pass+1)); } || { echo "FEATURE-MISSING dock-pin"; fail=$((fail+1)); }
+grep -q 'STATUS=' /usr/share/plasma/plasmoids/org.chessos.fluidwin.controlcenter/contents/ui/main.qml \
+  && { echo "FEATURE control-probe-v18"; pass=$((pass+1)); } || { echo "FEATURE-MISSING control-probe-v18"; fail=$((fail+1)); }
+if [ -r /usr/share/chess-os/offline-sizes.conf ]; then echo "FEATURE offline-sizes"; pass=$((pass+1));
+else echo "FEATURE-MISSING offline-sizes"; fail=$((fail+1)); fi
+echo "AUDIT pass=$pass fail=$fail"
+[ "$fail" = 0 ]

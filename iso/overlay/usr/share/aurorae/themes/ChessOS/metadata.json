@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "ChessOS",
+    "Name": "Elogos OS",
+    "Description": "Mac-style red/yellow/green traffic-light buttons on the left, flat dark titlebar",
+    "Version": "1.0",
+    "License": "GPLv3",
+    "Authors": [
+      {
+        "Name": "Elogos OS"
+      }
+    ]
+  }
+}

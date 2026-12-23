@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Calculator
+GenericName=Calculator
+Comment=Elogos Calculator for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-calculator chess-suite-calculator 
+Icon=chess-suite-calculator
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=elogos;calculator;
+StartupNotify=true
+StartupWMClass=chess-suite-calculator
+X-ElogosOS=true

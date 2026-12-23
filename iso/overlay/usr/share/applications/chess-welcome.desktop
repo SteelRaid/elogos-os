@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Welcome
+Comment=Elogos Welcome for Elogos OS — light, fast, no ads, no telemetry
+Exec=chess-welcome 
+StartupWMClass=chess-welcome
+Icon=chess-welcome
+Categories=System;
+Terminal=false
+StartupNotify=true
+X-ElogosOS=true

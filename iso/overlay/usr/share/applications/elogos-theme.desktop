@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Theme (Dark/Light)
+Comment=Toggle Elogos OS dark/light mode via the elogos-theme helper
+Exec=elogos-theme toggle
+Icon=elogos-os
+Categories=Settings;DesktopSettings;
+StartupWMClass=elogos-theme

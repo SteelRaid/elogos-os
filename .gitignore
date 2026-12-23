@@ -1,0 +1,16 @@
+/target/
+*.iso
+*.deb
+*.squashfs
+chroot*/
+iso-tree*/
+output/
+.env
+*.env
+*secret*
+*credential*
+*.pem
+*.key
+id_rsa*
+__pycache__/
+.DS_Store

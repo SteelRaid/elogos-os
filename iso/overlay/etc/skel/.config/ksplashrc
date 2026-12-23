@@ -1,0 +1,6 @@
+# Elogos OS login splash theme (overlay look-and-feel package
+# org.chessos.desktop). If the package is ever missing ksplashqml
+# falls back to the default Breeze splash, so this cannot break login.
+[KSplash]
+Engine=KSplashQML
+Theme=org.chessos.desktop

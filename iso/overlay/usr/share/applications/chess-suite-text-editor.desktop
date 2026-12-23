@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Text Editor
+GenericName=Text Editor
+Comment=Elogos Text Editor for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-text-editor chess-suite-text-editor %F
+Icon=chess-suite-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;
+Keywords=elogos;text editor;
+StartupNotify=true
+StartupWMClass=chess-suite-text-editor
+X-ElogosOS=true

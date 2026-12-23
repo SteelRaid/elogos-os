@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=gmenudbusmenuproxy (disabled on Elogos OS: no tray/top bar, RAM trim)
+Exec=/bin/true
+Hidden=true
+X-GNOME-Autostart-enabled=false

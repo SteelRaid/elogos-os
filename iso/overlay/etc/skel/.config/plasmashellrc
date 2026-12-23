@@ -1,0 +1,27 @@
+# Chess OS v23 panel geometry: notch + dock ONLY, no top bar/taskbar.
+# Panel 2: bottom dock, floating + centered + fit-content, thickness 146
+# (pill + label/magnification space above it, inside the panel).
+# Panel 20: notch carrier, NON-floating + centered + fit-content,
+# thickness 34. Non-floating reserves a 34px top strut so windows
+# never slide under the notch (v22 floating pill covered titles).
+# It is NOT a bar: transparent, one applet, only the pill shows.
+# opacityMode=2 translucent: panel bg invisible, only pill/dock glass shows.
+[PlasmaViews][Panel 2]
+alignment=132
+floating=1
+panelLengthMode=1
+panelVisibility=0
+opacityMode=2
+
+[PlasmaViews][Panel 2][Defaults]
+thickness=146
+
+[PlasmaViews][Panel 20]
+alignment=132
+floating=0
+panelLengthMode=1
+panelVisibility=0
+opacityMode=2
+
+[PlasmaViews][Panel 20][Defaults]
+thickness=34

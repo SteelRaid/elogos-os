@@ -1,0 +1,40 @@
+---
+componentName:   chessos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+# v29: fullscreen installer - summary Back/Install/Cancel were below
+# the dock at 1280x800 in a window; fullscreen puts them at the
+# screen bottom on any display size.
+windowExpanding: fullscreen
+windowSize: 900px,600px
+windowPlacement: center
+
+strings:
+    productName:         Elogos OS
+    shortProductName:    Elogos OS
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       Elogos OS 1.0
+    shortVersionedName:  Elogos OS 1.0
+    bootloaderEntryName: Elogos OS
+    # No productUrl/supportUrl/... : Elogos OS has no public site yet, and
+    # fake example.invalid URLs in the installer help nobody. welcome.conf
+    # hides those links.
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "chess-os.png"
+    productIcon:         "chess-os.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#0b1220"
+   SidebarText:          "#c7d5ea"
+   SidebarTextCurrent:   "#ffffff"
+   SidebarBackgroundCurrent: "#16406e"
+
+slideshowAPI: 2

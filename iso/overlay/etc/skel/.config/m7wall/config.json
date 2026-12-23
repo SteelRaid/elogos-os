@@ -1,0 +1,56 @@
+{
+  "library": [
+    {
+      "id": "anime_multiverse",
+      "title": "Anime Multiverse",
+      "kind": "Builtin",
+      "path": null,
+      "shader_id": "anime_multiverse",
+      "favorite": false,
+      "width": 1920,
+      "height": 1080,
+      "fps": null,
+      "thumbnail": null
+    },
+    {
+      "id": "nebula_drift",
+      "title": "Nebula Drift",
+      "kind": "Builtin",
+      "path": null,
+      "shader_id": "nebula_drift",
+      "favorite": false,
+      "width": 1920,
+      "height": 1080,
+      "fps": null,
+      "thumbnail": null
+    },
+    {
+      "id": "synthwave_grid",
+      "title": "Synthwave Grid",
+      "kind": "Builtin",
+      "path": null,
+      "shader_id": "synthwave_grid",
+      "favorite": false,
+      "width": 1920,
+      "height": 1080,
+      "fps": null,
+      "thumbnail": null
+    }
+  ],
+  "current": "nebula_drift",
+  "assignments": {},
+  "paused": false,
+  "muted": true,
+  "volume": 60,
+  "fps": "Thirty",
+  "scaling": "Fill",
+  "audio_reactive": false,
+  "audio_gain": 1.0,
+  "shader_speed": 1.0,
+  "shader_color": [255, 255, 255],
+  "pause_fullscreen": true,
+  "pause_battery": true,
+  "diagnostics_enabled": false,
+  "diagnostics_prompt_shown": true,
+  "auto_update": false
+}

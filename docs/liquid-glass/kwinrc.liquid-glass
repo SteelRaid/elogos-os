@@ -1,0 +1,26 @@
+# Proposed stronger liquid-glass KWin settings for Chess OS.
+# PREPARED ONLY — not merged into config/kde/kwinrc (traffic-light
+# agent owns that file right now) and not put in any ISO here.
+# Merge these keys into kwinrc in the ISO wave, then test on real
+# HD 400 hardware: blur cost grows with BlurStrength.
+# Current shipped values: BlurStrength=8, NoiseStrength=2.
+# 12 is the proposed ceiling for N3060/HD400; drop back to 8 if
+# window dragging or the panel stutters.
+[Compositing]
+Backend=OpenGL
+GLCore=true
+Enabled=true
+[Effect-Blur]
+BlurStrength=12
+NoiseStrength=2
+[Effect-BackgroundContrast]
+Enabled=false
+[Plugins]
+blurEnabled=true
+contrastEnabled=false
+translucencyEnabled=true
+[Effect-Translucency]
+Inactive=97
+MoveResize=85
+Dialogs=100
+Menus=95

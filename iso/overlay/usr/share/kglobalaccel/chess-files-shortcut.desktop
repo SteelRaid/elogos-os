@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos Files
+Exec=chess-suite-files
+Icon=chess50-files
+Categories=System;
+X-KDE-Shortcuts=Meta+E

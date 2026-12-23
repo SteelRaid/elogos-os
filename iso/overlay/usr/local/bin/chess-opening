@@ -1,0 +1,3 @@
+#!/bin/bash
+# Play the Chess OS opening animation MP4 fullscreen.
+exec mpv --fullscreen --no-osc --really-quiet /usr/share/chess-os/opening/chess-os-opening.mp4

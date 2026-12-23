@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Id": "ChessGlass",
+    "Name": "Elogos Glass",
+    "Description": "Elogos OS: transparent panels, dock glass only",
+    "License": "LGPL",
+    "Version": "1.0"
+  },
+  "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Notes
+GenericName=Notes
+Comment=Elogos Notes for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-notes chess-suite-notes 
+Icon=chess-suite-notes
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=elogos;notes;
+StartupNotify=true
+StartupWMClass=chess-suite-notes
+X-ElogosOS=true

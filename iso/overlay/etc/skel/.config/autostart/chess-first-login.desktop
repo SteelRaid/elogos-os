@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Elogos OS first login setup
+Exec=/usr/local/bin/chess-first-login

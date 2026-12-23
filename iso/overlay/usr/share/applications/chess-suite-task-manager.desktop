@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elogos Task Manager
+GenericName=Task Manager
+Comment=Elogos Task Manager for Elogos OS
+Exec=env CHESS_APP_ID=chess-suite-task-manager chess-suite-task-manager 
+Icon=chess-suite-task-manager
+Terminal=false
+Categories=System;Monitor;
+Keywords=elogos;task manager;
+StartupNotify=true
+StartupWMClass=chess-suite-task-manager
+X-ElogosOS=true
